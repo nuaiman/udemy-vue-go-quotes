@@ -1,0 +1,97 @@
+############################################
+# Base URL & Global Variables
+############################################
+
+@baseUrl = http://localhost:8082/api/v1
+@access_token =
+@refresh_token =
+
+############################################
+# Health Check
+############################################
+
+GET {{baseUrl}}/health-check
+Accept: application/json
+
+############################################
+# Authentication
+############################################
+
+### Signup
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+    "email": "john@example.com",
+    "password": "secret123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "boiddutik@gmail.com",
+    "password": "123456"
+}
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{access_token}}
+
+
+### Refresh Session
+GET {{baseUrl}}/auth/refresh-session
+Content-Type: application/json
+
+{
+    "refresh_token": "{{refresh_token}}"
+}
+
+###
+###
+
+############################################
+# Posts
+############################################
+
+### Get all posts (paginated)
+GET {{baseUrl}}/posts?page=1&limit=10
+Accept: application/json
+
+### Get single post
+GET {{baseUrl}}/posts/2
+Accept: application/json
+
+### Create a new post (Protected)
+POST {{baseUrl}}/posts
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "title": "My First Post",
+  "body": "This is the body of my first post"
+}
+
+### Update a post (Protected)
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "title": "Updated Title",
+  "body": "Updated body content"
+}
+
+### Delete a post (Protected)
+DELETE {{baseUrl}}/posts/1
+Authorization: Bearer {{access_token}}
+
+### Toggle favorite (Protected)
+POST {{baseUrl}}/posts/1/toggle-favorite
+Authorization: Bearer {{access_token}}
+
+### Get my posts (Protected)
+GET {{baseUrl}}/posts/my-posts
+Authorization: Bearer {{access_token}}
+Accept: application/json

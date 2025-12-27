@@ -1,0 +1,8 @@
+env: "dev"
+
+db_path: "db/api.db"
+
+http_server:
+  address: "localhost:8082"
+
+jwt_key: "supersecretkey"
